@@ -54,6 +54,8 @@ This starts the app on `127.0.0.1:3000` and [coturn](https://github.com/coturn/c
 
 **Firewall:** open `3478` (UDP and TCP) and `49160-49999` (UDP) for the relay.
 
+**Behind Cloudflare or another proxy:** the website and its WebSocket work through the proxy, the relay does not. Set `TURN_HOST` in `.env` to the server's public IP address or to a DNS-only name, so browsers reach the relay directly.
+
 **Reverse proxy:** forward the domain to port 3000, including WebSocket upgrades.
 
 Caddy:

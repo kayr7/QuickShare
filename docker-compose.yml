@@ -12,8 +12,9 @@ services:
       PUBLIC_URL: https://${QUICKSHARE_DOMAIN:?set QUICKSHARE_DOMAIN in .env}
       HOST_PASSWORD: ${HOST_PASSWORD:-}
       TRUST_PROXY: "1"
-      STUN_URLS: stun:${QUICKSHARE_DOMAIN}:3478
-      TURN_URLS: turn:${QUICKSHARE_DOMAIN}:3478?transport=udp,turn:${QUICKSHARE_DOMAIN}:3478?transport=tcp
+      # TURN_HOST is where browsers reach the relay; the domain itself unless that is behind a proxy.
+      STUN_URLS: stun:${TURN_HOST:-${QUICKSHARE_DOMAIN}}:3478
+      TURN_URLS: turn:${TURN_HOST:-${QUICKSHARE_DOMAIN}}:3478?transport=udp,turn:${TURN_HOST:-${QUICKSHARE_DOMAIN}}:3478?transport=tcp
       TURN_SECRET: ${TURN_SECRET:?set TURN_SECRET in .env}
       FORCE_RELAY: ${FORCE_RELAY:-0}
 

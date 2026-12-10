@@ -50,7 +50,7 @@ export function loadConfig(env = process.env) {
     sessionMaxAgeMs: 12 * 3600_000,
     maxSessions: 200,
     // Sessions one address can have open at once, so nobody can use up all of them alone.
-    maxSessionsPerAddress: 20,
+    maxSessionsPerAddress: 50,
     maxParticipants: 300,
     // People sharing at the same time; each one is a live preview on the host's laptop.
     maxSharers: 40,

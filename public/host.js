@@ -11,7 +11,7 @@ const START_ERRORS = {
   'bad-password': 'Wrong password.',
   'rate-limited': 'Too many attempts. Wait a minute and try again.',
   'server-full': 'The server has too many open sessions right now.',
-  'too-many-sessions': 'Too many sessions are open from your network. End one of them first.',
+  'too-many-sessions': 'Too many sessions are open from your network. End one of them, or try again in ten minutes.',
 };
 
 const participants = new Map(); // id -> { id, name, state: idle | ready | live, order }
@@ -21,7 +21,6 @@ let session = null; // { code, token }
 let ice = {};
 let up = false;
 let passwordRequired = false;
-let autoStart = true; // open a session without asking, unless one just ended on this page
 let liveId = null; // participant on the stage
 
 const socket = openSocket({ onMessage, onDown });
@@ -49,7 +48,7 @@ function onMessage(msg) {
         sessionStorage.removeItem(SAVE_KEY);
         session = null;
         reset();
-        start();
+        showSetup('The session has ended.');
       } else {
         showSetup(SETUP_TEXT, START_ERRORS[msg.code] ?? 'Could not start a session.');
       }
@@ -93,18 +92,17 @@ function reset() {
   liveId = null;
 }
 
-// Pick up the session of this tab, or open a new one.
+// Pick up the session of this tab, or offer to start one. Opening the page alone never starts a
+// session: anyone can land here, and each session takes a place on the server.
 function start() {
   const saved = sessionStorage.getItem(SAVE_KEY);
   if (saved) socket.send({ type: 'resume', ...JSON.parse(saved) });
-  else if (autoStart && !passwordRequired) socket.send({ type: 'create' });
   else showSetup($('setup-text').textContent || SETUP_TEXT);
 }
 
 function leaveRoom(text) {
   sessionStorage.removeItem(SAVE_KEY);
   session = null;
-  autoStart = false;
   reset();
   $('toasts').replaceChildren();
   if (document.fullscreenElement) document.exitFullscreen();

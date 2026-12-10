@@ -2,7 +2,7 @@
 
 Let people in a lecture hall put their screen on the projector, without cables and without installing anything.
 
-1. On the laptop that is connected to the projector, open `/host`. It shows a six-digit session code and a QR code.
+1. On the laptop that is connected to the projector, open `/host` and start a session. It shows a six-digit session code and a QR code.
 2. Students open the site on their own laptop, enter the code and their name, and click **Share my screen**. The browser asks which screen, window or tab to share.
 3. A live preview of their screen appears in the list on the right of your page. Click a preview and that screen fills the stage. Click another one to switch, or **Stop showing** to go back to the code.
 
@@ -92,7 +92,7 @@ Environment variables of the app (`docker-compose.yml` sets them from `.env`):
 | --- | --- |
 | `PORT`, `BIND` | Where the app listens. Default `3000` on all interfaces. |
 | `PUBLIC_URL` | Address students use, for the QR code. Taken from the request if unset. |
-| `HOST_PASSWORD` | If set, starting a session needs this password. Without it anyone who finds the site can host, up to 20 open sessions per network address, and with that use your relay. |
+| `HOST_PASSWORD` | If set, starting a session needs this password. Without it anyone who finds the site can host, up to 50 open sessions per network address, and with that use your relay. |
 | `STUN_URLS`, `TURN_URLS` | Comma-separated ICE server URLs handed to the browsers. |
 | `TURN_SECRET` | coturn's `static-auth-secret`. Browsers get credentials that expire after a day. |
 | `FORCE_RELAY` | `1` sends all video through the relay. |

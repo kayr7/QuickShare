@@ -1,0 +1,32 @@
+# QuickShare plus the TURN relay it needs on networks where laptops cannot reach
+# each other directly (eduroam and most campus Wi-Fi). Settings come from .env,
+# see .env.example. Put a TLS-terminating reverse proxy in front of the app.
+
+services:
+  quickshare:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${QUICKSHARE_PORT:-3000}:3000"
+    environment:
+      PUBLIC_URL: https://${QUICKSHARE_DOMAIN:?set QUICKSHARE_DOMAIN in .env}
+      HOST_PASSWORD: ${HOST_PASSWORD:-}
+      TRUST_PROXY: "1"
+      # TURN_HOST is where browsers reach the relay; the domain itself unless that is behind a proxy.
+      STUN_URLS: stun:${TURN_HOST:-${QUICKSHARE_DOMAIN}}:3478
+      TURN_URLS: turn:${TURN_HOST:-${QUICKSHARE_DOMAIN}}:3478?transport=udp,turn:${TURN_HOST:-${QUICKSHARE_DOMAIN}}:3478?transport=tcp
+      TURN_SECRET: ${TURN_SECRET:?set TURN_SECRET in .env}
+      FORCE_RELAY: ${FORCE_RELAY:-0}
+
+  turn:
+    image: coturn/coturn:4.6-alpine
+    restart: unless-stopped
+    # The relay hands out UDP ports from a range, so it uses the host's network directly.
+    network_mode: host
+    volumes:
+      - ./deploy/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command:
+      - -c
+      - /etc/coturn/turnserver.conf
+      - --static-auth-secret=${TURN_SECRET}
+      - --realm=${QUICKSHARE_DOMAIN}

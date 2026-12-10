@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickShare · Host</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/host.js"></script>
+</head>
+<body class="centered">
+  <main id="setup" class="card" hidden>
+    <h1 class="brand">QuickShare</h1>
+    <p id="setup-text" class="lead"></p>
+    <form id="start-form">
+      <label id="password-field" hidden>
+        Host password
+        <input id="password" type="password" autocomplete="current-password">
+      </label>
+      <button class="primary" type="submit">Start a session</button>
+      <p id="setup-error" class="error" role="alert" hidden></p>
+    </form>
+  </main>
+
+  <div id="room" hidden>
+    <section id="stage">
+      <div id="invite">
+        <p class="invite-where">Open <strong class="join-url"></strong> and enter</p>
+        <p class="invite-code join-code"></p>
+        <img id="invite-qr" class="qr" alt="QR code that opens this session" width="240" height="240">
+      </div>
+
+      <video id="video" autoplay playsinline muted hidden></video>
+      <p id="stage-status" role="status" hidden></p>
+
+      <div id="stage-top" class="overlay">
+        <span id="now-showing" class="pill" hidden><span class="dot live"></span><span id="now-name"></span></span>
+        <span id="join-pill" class="pill" hidden><span class="join-url"></span> · <strong class="join-code"></strong></span>
+      </div>
+
+      <div id="toasts" aria-live="polite"></div>
+
+      <div id="controls" class="overlay">
+        <button id="prev-btn" type="button" title="Previous screen (←)" aria-label="Previous screen" hidden>‹</button>
+        <button id="next-btn" type="button" title="Next screen (→)" aria-label="Next screen" hidden>›</button>
+        <button id="stop-btn" class="danger" type="button" title="Back to the session code (0)" hidden>Stop showing</button>
+        <button id="panel-btn" type="button" title="Show or hide previews and participants (P)">Participants</button>
+        <button id="fullscreen-btn" type="button" title="Fullscreen (F)">Fullscreen</button>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <header>
+        <h1 class="brand">QuickShare</h1>
+        <p class="panel-join"><span class="join-url"></span><strong class="join-code"></strong></p>
+      </header>
+      <div id="lists">
+        <h2 id="sharing-title" hidden></h2>
+        <ul id="previews"></ul>
+        <h2 id="joined-title" hidden></h2>
+        <ul id="people"></ul>
+        <p id="nobody" class="hint">Nobody has joined yet. When someone shares, a preview of their screen appears here.</p>
+      </div>
+      <footer>
+        <label class="check">
+          <input id="auto-show" type="checkbox">
+          Show new shares right away
+        </label>
+        <button id="end-btn" class="secondary" type="button">End session</button>
+      </footer>
+    </aside>
+  </div>
+
+  <p id="offline" class="banner" role="status" hidden>Connection lost. Reconnecting…</p>
+</body>
+</html>

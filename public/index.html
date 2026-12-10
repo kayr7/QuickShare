@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickShare</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/join.js"></script>
+</head>
+<body class="centered">
+  <main class="card">
+    <h1 class="brand">QuickShare</h1>
+
+    <form id="join-form">
+      <p class="lead">Enter the code shown on the projector.</p>
+      <label>
+        Session code
+        <input id="code" class="code-input" inputmode="numeric" autocomplete="off" placeholder="000 000" maxlength="7" required>
+      </label>
+      <label>
+        Your name
+        <input id="name" autocomplete="name" maxlength="40" required>
+      </label>
+      <button class="primary" type="submit">Join</button>
+      <p id="join-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="session" hidden>
+      <p class="status"><span id="dot" class="dot"></span><span id="status" role="status"></span></p>
+      <video id="preview" autoplay playsinline muted hidden></video>
+      <p id="hint" class="hint"></p>
+      <button id="share-screen" class="primary" type="button">Share my screen</button>
+      <button id="share-camera" class="secondary" type="button">Share my camera instead</button>
+      <button id="stop" class="danger" type="button" hidden>Stop sharing</button>
+      <p id="note" class="error" role="alert" hidden></p>
+      <button id="leave" class="link" type="button">Leave session</button>
+    </section>
+  </main>
+
+  <footer><a href="/host">Host a session</a></footer>
+</body>
+</html>

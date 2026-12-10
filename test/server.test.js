@@ -276,6 +276,29 @@ test('starting a session can require a password', async (t) => {
   await host.next('created');
 });
 
+test('one address can only keep a limited number of sessions open', async (t) => {
+  const { ws, app } = await startApp(t, { maxSessionsPerAddress: 2, trustProxy: true });
+  const from = (ip) => ({ 'X-Forwarded-For': ip });
+  const start = async (ip) => {
+    const host = await client(ws, from(ip));
+    await host.next('hello');
+    host.send({ type: 'create' });
+    return host;
+  };
+
+  const first = await start('203.0.113.5');
+  await first.next('created');
+  await (await start('203.0.113.5')).next('created');
+  assert.equal((await (await start('203.0.113.5')).next('error')).code, 'too-many-sessions');
+  await (await start('203.0.113.6')).next('created');
+
+  // Ending a session makes room again.
+  first.send({ type: 'end' });
+  await settle();
+  await (await start('203.0.113.5')).next('created');
+  assert.equal(app.sessions.size, 3);
+});
+
 test('TURN credentials are time-limited and signed with the shared secret', async (t) => {
   const { ws } = await startApp(t, {
     stunUrls: ['stun:turn.example.org:3478'],

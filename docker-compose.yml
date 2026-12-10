@@ -2,10 +2,18 @@
 # each other directly (eduroam and most campus Wi-Fi). Settings come from .env,
 # see .env.example. Put a TLS-terminating reverse proxy in front of the app.
 
+# The relay logs every connection; keep the logs from filling the disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
 services:
   quickshare:
     build: .
     restart: unless-stopped
+    logging: *logging
     ports:
       - "127.0.0.1:${QUICKSHARE_PORT:-3000}:3000"
     environment:
@@ -21,6 +29,7 @@ services:
   turn:
     image: coturn/coturn:4.6-alpine
     restart: unless-stopped
+    logging: *logging
     # The relay hands out UDP ports from a range, so it uses the host's network directly.
     network_mode: host
     volumes:

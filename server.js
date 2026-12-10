@@ -49,6 +49,8 @@ export function loadConfig(env = process.env) {
     hostGraceMs: 10 * 60_000,
     sessionMaxAgeMs: 12 * 3600_000,
     maxSessions: 200,
+    // Sessions one address can have open at once, so nobody can use up all of them alone.
+    maxSessionsPerAddress: 20,
     maxParticipants: 300,
     // People sharing at the same time; each one is a live preview on the host's laptop.
     maxSharers: 40,
@@ -274,9 +276,13 @@ export function createApp(overrides = {}) {
         return send(ws, { type: 'error', code: 'bad-password' });
       }
       if (sessions.size >= config.maxSessions) return send(ws, { type: 'error', code: 'server-full' });
+      let own = 0;
+      for (const other of sessions.values()) if (other.ip === ws.ip) own += 1;
+      if (own >= config.maxSessionsPerAddress) return send(ws, { type: 'error', code: 'too-many-sessions' });
       const session = {
         code: newCode(),
         token: randomBytes(24).toString('base64url'),
+        ip: ws.ip,
         host: ws,
         participants: new Map(),
         live: null,

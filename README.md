@@ -92,7 +92,7 @@ Environment variables of the app (`docker-compose.yml` sets them from `.env`):
 | --- | --- |
 | `PORT`, `BIND` | Where the app listens. Default `3000` on all interfaces. |
 | `PUBLIC_URL` | Address students use, for the QR code. Taken from the request if unset. |
-| `HOST_PASSWORD` | If set, starting a session needs this password. Set it on a public server, otherwise anyone can open sessions and use your relay. |
+| `HOST_PASSWORD` | If set, starting a session needs this password. Without it anyone who finds the site can host, up to 20 open sessions per network address, and with that use your relay. |
 | `STUN_URLS`, `TURN_URLS` | Comma-separated ICE server URLs handed to the browsers. |
 | `TURN_SECRET` | coturn's `static-auth-secret`. Browsers get credentials that expire after a day. |
 | `FORCE_RELAY` | `1` sends all video through the relay. |

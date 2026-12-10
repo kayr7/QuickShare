@@ -11,6 +11,7 @@ const START_ERRORS = {
   'bad-password': 'Wrong password.',
   'rate-limited': 'Too many attempts. Wait a minute and try again.',
   'server-full': 'The server has too many open sessions right now.',
+  'too-many-sessions': 'Too many sessions are open from your network. End one of them first.',
 };
 
 const participants = new Map(); // id -> { id, name, state: idle | ready | live, order }
